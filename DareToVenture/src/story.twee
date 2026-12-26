@@ -1,5 +1,5 @@
 :: StoryTitle
-My RPG
+Dare to Venture
 
 :: StoryData
 {
@@ -9,33 +9,11 @@ My RPG
     "start": "Start"
 }
 
-:: Start
-You wake up in a dark forest.
-
-Your health is <<print $health>>.
-
-[[Explore the forest->Forest]]
-[[Check your inventory->Inventory]]
-
 :: StoryInit
-<<set $health = 100>>
+<<run setup.initPlayer()>>
 <<set $gold = 25>>
-<<set $inventory = []>>
 
-:: Forest
-You discover an abandoned cabin.
+:: StoryCaption
+<<inventory>>
 
-[[Enter the cabin->Cabin]]
-[[Return to the forest->Start]]
-
-:: Inventory
-You open your inventory.
-
-Gold: <<print $gold>>
-
-[[Return->Start]]
-
-:: Cabin
-The cabin is dark and quiet.
-
-[[Return outside->Forest]]
+:: Start
