@@ -1,0 +1,41 @@
+:: StoryTitle
+My RPG
+
+:: StoryData
+{
+    "ifid": "A7F42D91-83B6-4C21-9E15-62B8D304F761",
+    "format": "SugarCube",
+    "format-version": "2.30.0",
+    "start": "Start"
+}
+
+:: Start
+You wake up in a dark forest.
+
+Your health is <<print $health>>.
+
+[[Explore the forest->Forest]]
+[[Check your inventory->Inventory]]
+
+:: StoryInit
+<<set $health = 100>>
+<<set $gold = 25>>
+<<set $inventory = []>>
+
+:: Forest
+You discover an abandoned cabin.
+
+[[Enter the cabin->Cabin]]
+[[Return to the forest->Start]]
+
+:: Inventory
+You open your inventory.
+
+Gold: <<print $gold>>
+
+[[Return->Start]]
+
+:: Cabin
+The cabin is dark and quiet.
+
+[[Return outside->Forest]]
