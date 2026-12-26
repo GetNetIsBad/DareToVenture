@@ -11,9 +11,49 @@ Dare to Venture
 
 :: StoryInit
 <<run setup.initPlayer()>>
-<<set $gold = 25>>
+<<set $gold = 0>>
 
 :: StoryCaption
-<<inventory>>
+<div class="sidebar-resources">
+  <div class="gold-value">Gold: $gold</div>
+
+  <div class="resource resource-hp">
+    <div class="resource-label"><span>HP</span></div>
+    <div class="resource-track">
+      <div class="resource-fill" style="width: <<print $maxHp > 0 ? ($hp / $maxHp * 100) : 0>>%;"></div>
+    </div>
+    <div class="resource-value">$hp / $maxHp</div>
+  </div>
+
+  <div class="resource resource-mana">
+    <div class="resource-label"><span>Mana</span></div>
+    <div class="resource-track">
+      <div class="resource-fill" style="width: <<print $maxMana > 0 ? ($mana / $maxMana * 100) : 0>>%;"></div>
+    </div>
+    <div class="resource-value">$mana / $maxMana</div>
+  </div>
+</div>
+
+<<button "Inventory">><<goto "Inventory">><</button>>
 
 :: Start
+<div class="scene-image">
+  <img src="images/CityStreet.gif" alt="The city of tal'en">
+</div>
+
+<div class="choices">
+  [[Check inventory->Inventory]]
+</div>
+
+:: Inventory
+<div class="scene-image">
+  <img src="images/camp.jpg" alt="A camp packed for travel" onerror="this.hidden=true">
+</div>
+
+<div class="inventory-page">
+  <<inventory>>
+</div>
+
+<div class="choices">
+  [[Return->Start]]
+</div>

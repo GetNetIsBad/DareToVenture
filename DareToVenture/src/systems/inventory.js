@@ -56,9 +56,6 @@ Macro.add("inventory", {
  
         function draw() {
             $box.empty();
-            $box.append($("<p></p>").text("HP: " + State.variables.hp + "/" +
-                State.variables.maxHp + " | Mana: " + State.variables.mana + "/" +
-                State.variables.maxMana + " | Gold: " + State.variables.gold));
             var ids = Object.keys(State.variables.inventory);
             if (!ids.length) $box.append("<p>Your bag is empty.</p>");
             ids.forEach(function (id) {
